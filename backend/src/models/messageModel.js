@@ -28,9 +28,23 @@ const conversationSchema = new mongoose.Schema(
       type: String,
       default: "New Chat"
     },
-    messages: [messageSchema]
+    messages: [messageSchema],
+    
+     expiresAt: {
+  type: Date,
+  default: () => new Date(
+    Date.now() + 15 * 24 * 60 * 60*   1000
+  )
   },
+   
+},
+
   { timestamps: true }
+);
+
+conversationSchema.index(
+  { expiresAt: 1 },
+  { expireAfterSeconds: 0 }
 );
 
  const Conversation= mongoose.model(
