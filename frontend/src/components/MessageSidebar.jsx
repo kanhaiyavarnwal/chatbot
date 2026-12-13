@@ -31,21 +31,10 @@ export default function MessageSidebar({
           </h1>
         </div>
 
-        {/* <button onClick={onClose}>
-          <PanelLeftClose size={20} />
-        </button> */}
+        
       </div>
 
-      {/* New Chat */}
-      {/* <div className="px-4 mb-5">
-        <button
-          onClick={onNewChat}
-          className="flex items-center justify-center gap-2 w-full p-3 rounded-lg bg-blue-600 hover:bg-blue-700 transition"
-        >
-          <Plus size={19} />
-          New Chat
-        </button>
-      </div> */}  
+       
 
       {/* History */}
       <div className="px-4 mb-3">
@@ -83,13 +72,7 @@ export default function MessageSidebar({
                 </span>
               </button>
 
-              {/* <button
-                onClick={() => onDeleteChat(chat._id)}
-                className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-400 transition"
-                title="Delete conversation"
-              >
-                <Trash2 size={16} />
-              </button> */}
+              
             </div>
           ))
         )}
