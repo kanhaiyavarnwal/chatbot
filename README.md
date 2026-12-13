@@ -41,31 +41,35 @@ An AI-powered chatbot built using the MERN Stack and Google Gemini API. This app
 
 
 AI-Chatbot/
-│
-├-------------     backend/
-│                 ├── src/
-│                 │   ├── config/
-│                 │   ├── controllers/
-│                 │   ├── middleware/
-│                 │   ├── models/
-│                 │   ├── routers/
-│                 │   ├── services/
-│                 │   └── app.js
-│                 │   └── constants.js
-│                 ├── .env
-│                 └── package.json
-│
-├-------------   frontend/
-│               │--src/
-│               │   ├── components/
-│               │   ├── context/
-│               │   ├── pages/
-│               │   ├── services/
-│               │   └── App.jsx
-│               ├── package.json
-│               └── .env
-│
-└── ------- README.md
+|----->backend
+|       |--src
+|       |  |--config
+|       |  |--controller
+|       |  |--middleware
+|       |  |--models
+|       |  |--routers
+|       |  |--services
+|       |  |--app.js
+|       |  |--constant.js
+|       |  |--config
+|       |
+|       |--.env
+|       |--Package.json
+|       
+|       
+|----->frontend       
+|       |-- src
+|       |   |--components
+|       |   |--context
+|       |   |--pages
+|       |   |--services
+|       |   |--App.jsx
+|       |   |--index.css
+|       |   |--main.jsx
+|       |--.env  
+|       |--Package.json 
+|
+|------->ReadMe.md
 
 
 *Note: Adjust the folder structure according to your actual project.*
