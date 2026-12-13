@@ -80,7 +80,7 @@ AI-Chatbot/
 
 
     git clone https://github.com/kanhaiyavarnwal/chatbot.git
-    cd AI-Chatbot
+    cd chatbot
 
 
 ### 2. Backend Setup
