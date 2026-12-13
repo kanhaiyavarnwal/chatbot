@@ -19,8 +19,7 @@ export const generateAIStream = async (messages) => {
     const contents = [];
 
     for (const message of messages) {
-      const role =
-        message.role === "assistant" ? "model" : "user";
+      const role = message.role === "assistant" ? "model" : "user";
 
       const previous = contents[contents.length - 1];
 
@@ -32,34 +31,30 @@ export const generateAIStream = async (messages) => {
       } else {
         contents.push({
           role,
-          parts: [{ text: message.content }]
+          parts: [{ text: message.content }],
         });
       }
     }
 
-    console.log("Gemini model:", process.env.GEMINI_CHAT_MODEL);
-    console.log(
-      "Gemini roles:",
-      contents.map(item => item.role)
-    );
+    // console.log("Gemini model:", process.env.GEMINI_CHAT_MODEL);
+    // console.log(
+    //   "Gemini roles:",
+    //   contents.map(item => item.role)
+    // );
 
     const stream = await ai.models.generateContentStream({
       model: process.env.GEMINI_CHAT_MODEL,
       contents,
       config: {
         systemInstruction:
-          "You are a helpful AI assistant. Explain concepts clearly and accurately."
-      }
+          "You are a helpful AI assistant. Explain concepts clearly and accurately.",
+      },
     });
 
-    console.log("Gemini stream initialized");
- console.log("stream: ",stream.next)
- console.log("stream: ",stream.throw)
- console.log("stream: ",stream.return)
     return stream;
-
   } catch (error) {
     console.error("GEMINI SERVICE ERROR:", error.message);
+
     throw error;
   }
 };

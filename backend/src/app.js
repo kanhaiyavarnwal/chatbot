@@ -4,6 +4,7 @@ import cors from "cors";
 import db from "./config/connectDb.js";
 import chatRoute from "./routers/chatRouters.js"
 import authRoute from "./routers/authRouters.js"
+import { globalLimiter } from "./middleware/rateLimiter.js";
 
 dotenv.config();
 
@@ -15,9 +16,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use((err,req,res,next)=>{
+  console.log(err.message)
+  res.status(err.statusCode).json({
+    success:false,
+    message:err.message || "Something went wrong",
+    error:err.message
+  })
+});
+
 // Routes
-app.use("/api/auth",authRoute)
-app.use("/api/chat",chatRoute)
+app.use(globalLimiter)
+app.use("/auth",authRoute)
+app.use("/chat",chatRoute)
 
 // Health check
 app.get("/", (req, res) => {

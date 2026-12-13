@@ -1,6 +1,6 @@
 import Conversation from "../models/messageModel.js";
 import { generateAIStream } from "../services/aiServices.js";
-
+import { handleAIError } from "../services/aiErrorHandler.js";
 // Create new conversation
 export const createConversation = async (req, res) => {
   try {
@@ -72,6 +72,8 @@ export const getConversation = async (req, res) => {
 };
 
 
+
+
 export const sendMessage = async (req, res) => {
   try {
     const { message } = req.body;
@@ -97,7 +99,7 @@ export const sendMessage = async (req, res) => {
       });
     }
 
-    // 2. Prepare history WITHOUT saving the new message
+    // 2. Prepare history
     const history = [
       ...conversation.messages.slice(-19),
       {
@@ -129,7 +131,7 @@ export const sendMessage = async (req, res) => {
     // 5. Collect AI response
     for await (const chunk of stream) {
       const text = chunk.text || "";
-     console.log("text in response: ",text)
+
       if (text) {
         aiResponse += text;
 
@@ -153,12 +155,14 @@ export const sendMessage = async (req, res) => {
             message: "AI returned an empty response"
           })}\n\n`
         );
+
+        res.end();
       }
 
       return;
     }
 
-    // 7. Save BOTH messages only after successful generation
+    // 7. Save messages after successful generation
     conversation.messages.push(
       {
         role: "user",
@@ -170,21 +174,19 @@ export const sendMessage = async (req, res) => {
       }
     );
 
-    // Generate title for first conversation message
     if (conversation.messages.length === 2) {
       conversation.title = userMessage.slice(0, 40);
     }
 
     conversation.expiresAt = new Date(
-  Date.now() + 15 * 24 * 60 * 60*   1000
-);
-
+      Date.now() + 15 * 24 * 60 * 60 * 1000
+    );
 
     await conversation.save();
 
     console.log("User and assistant messages saved successfully");
 
-    // 8. Send completion event
+    // 8. Completion event
     if (!clientDisconnected) {
       res.write(
         `data: ${JSON.stringify({
@@ -198,21 +200,26 @@ export const sendMessage = async (req, res) => {
   } catch (error) {
     console.error("SEND MESSAGE ERROR:", error);
 
+    // Centralized AI error handler
+    const aiError = handleAIError(error);
+
     if (res.headersSent) {
       if (!res.destroyed && !res.writableEnded) {
         res.write(
           `data: ${JSON.stringify({
             type: "error",
-            message: "AI generation failed"
+            message: aiError.message,
+            code: aiError.code
           })}\n\n`
         );
 
         res.end();
       }
     } else {
-      res.status(500).json({
+      res.status(aiError.statusCode).json({
         success: false,
-        message: "Failed to generate AI response"
+        message: aiError.message,
+        code: aiError.code
       });
     }
   }

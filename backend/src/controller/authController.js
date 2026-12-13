@@ -1,7 +1,7 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
+import { sendWelcomeEmail } from "../services/nodeMailer.js";
 // REGISTER
 export const register = async (req, res) => {
   try {
@@ -12,6 +12,7 @@ export const register = async (req, res) => {
         success: false,
         message: "All fields are required",
       });
+      
     }
 
     const existingUser = await User.findOne({ email });
@@ -36,7 +37,7 @@ export const register = async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );
-
+    await sendWelcomeEmail(user.name, user.email);
     return res.status(201).json({
       success: true,
       message: "Account created successfully",
@@ -108,23 +109,3 @@ export const login = async (req, res) => {
     });
   }
 };
-export const profile = async(req,res)=>{
-   try {
-    const user = await User.findById(req.userId).select("-password");
-    
-    if (!user) {
-      return res.status(404).json({
-        message: "User not found"
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      user
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: "Internal server error"
-    });
-}}
