@@ -124,8 +124,12 @@ Backend runs at:
 
     cd frontend
     npm install
-    npm run dev
 
+Create a `.env` file inside the frontend directory:
+
+  VITE_BACKEND_URL=your_backend_url
+
+    npm run dev
 
 Frontend runs at the Vite development URL, usually:
 
