@@ -41,35 +41,35 @@ An AI-powered chatbot built using the MERN Stack and Google Gemini API. This app
 
 
 AI-Chatbot/
-|----->backend
-|       |--src
-|       |  |--config
-|       |  |--controller
-|       |  |--middleware
-|       |  |--models
-|       |  |--routers
-|       |  |--services
-|       |  |--app.js
-|       |  |--constant.js
-|       |  |--config
-|       |
-|       |--.env
-|       |--Package.json
-|       
-|       
-|----->frontend       
-|       |-- src
-|       |   |--components
-|       |   |--context
-|       |   |--pages
-|       |   |--services
-|       |   |--App.jsx
-|       |   |--index.css
-|       |   |--main.jsx
-|       |--.env  
-|       |--Package.json 
-|
-|------->ReadMe.md
+        |----->backend
+        |       |--src
+        |       |  |--config
+        |       |  |--controller
+        |       |  |--middleware
+        |       |  |--models
+        |       |  |--routers
+        |       |  |--services
+        |       |  |--app.js
+        |       |  |--constant.js
+        |       |  |--config
+        |       |
+        |       |--.env
+        |       |--Package.json
+        |       
+        |       
+        |----->frontend       
+        |       |-- src
+        |       |   |--components
+        |       |   |--context
+        |       |   |--pages
+        |       |   |--services
+        |       |   |--App.jsx
+        |       |   |--index.css
+        |       |   |--main.jsx
+        |       |--.env  
+        |       |--Package.json 
+        |
+        |------->ReadMe.md
 
 
 *Note: Adjust the folder structure according to your actual project.*
@@ -92,7 +92,7 @@ AI-Chatbot/
 
 Create a `.env` file inside the backend directory:
 
- env
+ 
     GOOGLE_API_KEY=your_google_api_key
     PORT=
 
